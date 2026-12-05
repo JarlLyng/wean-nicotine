@@ -109,7 +109,7 @@ module.exports = {
         foregroundImage: './assets/images/android-icon-foreground.png',
         monochromeImage: './assets/images/android-icon-monochrome.png',
       },
-      versionCode: 19,
+      versionCode: 20,
       predictiveBackGestureEnabled: false,
       // Permissions the template and libraries bring along that Wean never
       // uses (#435): shared storage (the export is written to the app's own
@@ -185,6 +185,8 @@ module.exports = {
       'expo-web-browser',
       // Custom plugin for App Store compliance
       './plugins/withProductionPushEntitlements.js',
+      // Android: portrait is used but not required, so Play doesn't filter devices (#456)
+      './plugins/withPortraitNotRequired.js',
     ],
     experiments: {
       typedRoutes: true,
