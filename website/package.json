@@ -13,10 +13,10 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.7",
-    "sharp": "^0.35.5"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6"
   },
   "overrides": {
     "esbuild": ">=0.28.1",
