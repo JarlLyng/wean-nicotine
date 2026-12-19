@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Android no longer declares portrait as a required hardware feature (#456). `orientation: 'portrait'` made Android treat `android.hardware.screen.portrait` as required, so Google Play could filter out devices that don't report it and warned at each production release. A config plugin (`plugins/withPortraitNotRequired.js`) declares it with `required="false"`; the app still runs in portrait. Android versionCode 20.
+
 ## [1.8.0] - 2026-11-18
 
 iOS build 28. Crash reports no longer tell one phone from another, the app counts two features anonymously, and Wean now needs iOS 16.4 or later.
