@@ -2,7 +2,7 @@
 /**
  * Copy what the site uses from the IAMJARL design system into the site (#393, #396).
  *
- *   node scripts/sync-design.mjs v1.32.1
+ *   node scripts/sync-design.mjs v1.43.1
  *
  * One release, all of it:
  *
@@ -45,11 +45,8 @@ if (!/^v\d+\.\d+\.\d+$/.test(TAG ?? '')) {
 const APP = 'wean-nicotine';
 const LOCALES = { en: 'en-us', da: 'da-dk', sv: 'sv-se', no: 'no-no' };
 const SCENES = ['tidal-flats'];
-// The files come from GitHub's copy of the tag. The design system's own links
-// point at jsDelivr, which mirrors it; the store fragments' badge links are
-// rewritten from that address below.
+// The files come from GitHub's copy of the tag.
 const SOURCE = `https://raw.githubusercontent.com/JarlLyng/iamjarl-design/${TAG}`;
-const CDN = `https://cdn.jsdelivr.net/gh/jarllyng/iamjarl-design@${TAG}`;
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Not from jsDelivr: it fetches a tagged file from GitHub the first time
@@ -142,13 +139,17 @@ for (const loc of Object.keys(LOCALES)) {
 
 // The store button. The page is light only, so it takes the black badge.
 const selfHost = (html) => {
-  const local = html.replaceAll(`${CDN}/badges/`, '/badges/');
-  // Anything the browser would load (src, srcset) must be ours. The store
-  // link itself (href) is allowed to leave the site; it is a link, not a load.
+  // Since v1.32.2 the fragments name the design system's own copy path.
+  const local = html.replaceAll(`/assets/iamjarl-design@${TAG}/badges/`, '/badges/');
+  // Anything the browser would load (src, srcset) must be a badge copied below,
+  // so a new badge path upstream stops the sync instead of leaving the store
+  // buttons without a picture (#479). The store link itself (href) is allowed
+  // to leave the site; it is a link, not a load.
   const loaded = [...local.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
-  const external = loaded.filter((url) => !url.startsWith('/') || url.startsWith('//'));
-  if (external.length)
-    throw new Error(`a fragment still loads from elsewhere: ${external.join(', ')}`);
+  const badges = Object.values(LOCALES).map((code) => `/badges/app-store-black-${code}.svg`);
+  const unknown = loaded.filter((url) => !badges.includes(url));
+  if (unknown.length)
+    throw new Error(`a fragment loads something the site does not have: ${unknown.join(', ')}`);
   return local;
 };
 for (const loc of Object.keys(LOCALES)) {

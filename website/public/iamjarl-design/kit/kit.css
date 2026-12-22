@@ -1,4 +1,4 @@
-/* IAMJARL marketing kit v1.32.1: generated from kit/kit.css, do not edit */
+/* IAMJARL marketing kit v1.43.1: generated from kit/kit.css, do not edit */
 /* The marketing page kit (#65): sections every app site can compose.
 
    Plain HTML with these classes. No JavaScript is needed to read any of it:
@@ -86,7 +86,7 @@
    the stack so the stack's spacing wins (#88). Set later in this file and as
    specific, each block's own reset took a stack's spacing away: a source card
    sat flush on its heading. .ij-page keeps a site's own h2 { margin } out. */
-.ij-page :where(.ij-display, .ij-headline, .ij-title, .ij-numeral, .ij-wordmark, .ij-lede, .ij-label, .ij-card, .ij-source, .ij-review, .ij-compare, .ij-chips) { margin: 0; }
+.ij-page :where(.ij-display, .ij-headline, .ij-title, .ij-numeral, .ij-wordmark, .ij-lede, .ij-label, .ij-card, .ij-source, .ij-review, .ij-compare, .ij-chips, .ij-clip, .ij-stills) { margin: 0; }
 .ij-stack > * + * { margin-top: var(--ij-mkt-space-stack); }
 
 /* ---------- Type roles ---------- */
@@ -143,6 +143,104 @@ ij-store-cta { display: block; }
 .ij-hero--centred .ij-hero__text { align-items: center; text-align: center; }
 .ij-hero--centred .ij-lede { margin-inline: auto; }
 .ij-hero--centred .ij-store { align-items: center; }
+
+/* ---------- The stage: a scene on the first screen (#147) ----------
+   One scene of the site's own behind the hero's words: a photo in colour,
+   graded to the ground, and over it a live layer when the app's job moves, a
+   <canvas> the site draws or a muted <video>. stage.js says when it runs, and
+   its button stops it. The still is the whole scene without JavaScript.
+
+   The words come first and keep their place: beside the scene on a wide
+   screen, above it on a phone. A scrim of the ground follows them, at 72% or
+   more, and the controls at the foot, and both take the primary text colour,
+   so they read at AA however bright the scene gets: white under a dark site,
+   black under a light one (the browser tests paint both). Past the words the
+   scene is left as it is.
+
+   Put more layers in .ij-stage__scene if the scene has a foreground; each one
+   fills it. --ij-stage-height sets the height. */
+.ij-stage {
+  --_scrim: color-mix(in srgb, var(--ij-color-bg-app) 72%, transparent);
+  --_fade: clamp(96px, 16vw, 260px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: var(--ij-stage-height, clamp(620px, 100svh - 64px, 900px));
+  padding-block: 0;
+  overflow: hidden;
+  background: var(--ij-color-bg-app);
+  --ij-color-text-secondary: var(--ij-color-text-primary);
+  --ij-color-text-tertiary: var(--ij-color-text-primary);
+  --ij-color-accent-text: var(--ij-color-text-primary);
+}
+.ij-stage__scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.ij-stage__scene > picture { display: contents; }
+.ij-stage__scene > *, .ij-stage__scene > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ij-stage__scene > :is(img, video), .ij-stage__scene > picture > img { object-fit: cover; }
+/* The live layer waits behind the still until it draws, then fades in. */
+.ij-stage__live { opacity: 0; transition: opacity var(--ij-duration-slow) var(--ij-easing-standard); }
+.ij-stage.is-live .ij-stage__live { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ij-stage__live { transition: none; } }
+
+.ij-stage > .ij-container {
+  display: grid;
+  gap: var(--ij-mkt-space-stack);
+  grid-template: "words" auto "scene" minmax(clamp(180px, 52vw, 320px), 1fr) "controls" auto / minmax(0, 1fr);
+  padding-block: var(--ij-mkt-space-block) var(--ij-mkt-space-stack);
+}
+.ij-stage .ij-hero__text { grid-area: words; position: relative; }
+.ij-stage__controls { grid-area: controls; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ij-spacing-md); }
+.ij-stage__controls p { margin: 0; font-size: var(--ij-mkt-small-size); }
+.ij-stage__toggle { margin-inline-start: auto; }
+/* On a phone the caption goes last, so the stop button is on the first screen. */
+@media (max-width: 767.98px) { .ij-stage__controls p { order: 1; } }
+.ij-stage .ij-hero__text::before, .ij-stage__controls::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.ij-stage .ij-hero__text::before {
+  inset: -100vh -100vw calc(-1 * var(--_fade));
+  background: linear-gradient(to bottom, var(--_scrim) calc(100% - var(--_fade)), transparent);
+}
+/* The foot meets the next section without a seam. */
+.ij-stage__controls::before {
+  inset: calc(-1 * var(--_fade)) -100vw calc(-1 * var(--ij-mkt-space-stack));
+  background: linear-gradient(to bottom, transparent, var(--_scrim) var(--_fade), var(--ij-color-bg-app));
+}
+@media (min-width: 768px) {
+  .ij-stage > .ij-container { grid-template: "words ." 1fr "controls controls" auto / minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .ij-stage .ij-hero__text { align-self: center; }
+  .ij-stage .ij-hero__text::before {
+    inset: -100vh calc(-1 * var(--_fade)) -100vh -100vw;
+    background: linear-gradient(to right, var(--_scrim) calc(100% - var(--_fade)), transparent);
+  }
+}
+
+/* ---------- A button for what the page itself does (#147) ----------
+   Stop the scene, play a loop, choose one of four. The store button stays the
+   page's one call to action, so this one is quiet: the card colour, solid, so
+   it reads on a scene too. The chosen one of a set takes the accent. */
+.ij-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: var(--ij-spacing-sm) var(--ij-spacing-lg);
+  border: 1px solid var(--ij-color-border-default);
+  border-radius: var(--ij-radius-md);
+  background: linear-gradient(var(--ij-color-bg-card), var(--ij-color-bg-card)), var(--ij-color-bg-app);
+  color: var(--ij-color-text-primary);
+  font: inherit;
+  font-size: var(--ij-mkt-small-size);
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ij-button:hover { border-color: var(--ij-color-text-primary); }
+.ij-button[aria-pressed="true"] { border-color: var(--ij-color-accent); background: var(--ij-color-accent); color: var(--ij-color-on-accent); }
+.ij-page .ij-button:focus-visible:not([slot]) { border-radius: var(--ij-radius-md); }
+.ij-buttons { display: flex; flex-wrap: wrap; gap: var(--ij-spacing-sm); }
+:is(.ij-button, .ij-buttons)[hidden] { display: none; }
+/* The stop button's mark: a square to stop, a triangle to play. */
+.ij-stage__toggle::before { content: ""; width: 0.7em; height: 0.7em; background: currentColor; }
+.ij-stage__toggle[data-does="play"]::before { width: 0.75em; height: 0.85em; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* ---------- The phone: straight, never tilted ----------
 
@@ -273,6 +371,39 @@ ij-store-cta { display: block; }
     0 40px 80px -40px color-mix(in srgb, var(--ij-color-black) 60%, transparent);
 }
 .ij-hero__media > .ij-window { margin-inline: auto; }
+
+/* ---------- A clip with its sound (#147) ----------
+   The app's own output, shown once and large, when the sound is the point. A
+   <video controls preload="none"> with a poster: the browser's own play
+   button, volume and keyboard, no script, and no sound before a press. The
+   figcaption says what it is and where the sound comes from. */
+.ij-clip { display: flex; flex-direction: column; gap: var(--ij-spacing-md); }
+.ij-clip > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ij-radius-lg);
+  background: var(--ij-color-black);
+  box-shadow: 0 0 0 1px var(--ij-color-border-default);
+}
+.ij-clip > figcaption { font-size: var(--ij-mkt-small-size); line-height: var(--ij-mkt-small-leading); color: var(--ij-color-text-secondary); max-width: 60ch; }
+
+/* ---------- Stills, many and small (#147) ----------
+   A set the app has many of, one picture and its name each: Echolume's ten
+   scenes. Five a row, two on a phone. */
+.ij-stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ij-spacing-lg) var(--ij-spacing-md); padding: 0; list-style: none; }
+.ij-still { display: flex; flex-direction: column; gap: var(--ij-spacing-sm); min-width: 0; font-size: var(--ij-mkt-small-size); line-height: var(--ij-mkt-small-leading); }
+.ij-still > picture { display: contents; }
+.ij-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--ij-radius-md);
+  box-shadow: 0 0 0 1px var(--ij-color-border-default);
+}
+@media (min-width: 768px) { .ij-stills { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* ---------- A drawing per statement ---------- */
 
@@ -632,8 +763,9 @@ ij-store-cta { display: block; }
    For a site whose mood is a place, like WODrounds' gym. The photo sets the
    mood and never carries the content: the numbers, the app and the words stay
    the picture. Either a band of its own between sections, with nothing on it,
-   or behind a section's words (the closing wordmark and store button). Never
-   behind the hero, at most two per page, loaded lazily, and nothing moves.
+   or behind a section's words (the closing wordmark and store button). Below
+   the first screen, whose own scene is .ij-stage; at most two per page, loaded
+   lazily, and nothing moves.
 
    The photo goes monochrome, so the accent stays the only colour, and is
    dimmed toward the ground, fading into it at the foot so the scene meets the
