@@ -164,6 +164,9 @@ AGENTS.md is worse than none, because an assistant will build on what it says.
 - The README's "Build and run" has setup and the iOS release steps; `docs/development.md` has
   versions, the Android build and the website's store facts. `npm run check` is what CI runs.
 - `eas` is the globally installed eas-cli; `npx eas` doesn't work in this repo.
+- **One build folder.** Build iOS in Xcode's default place. Only the store captures build into the
+  checkout, in `build/capture` (`appstore/README.md`). Move a build folder you made to the Trash when
+  the work is merged, after looking inside; keep finished pictures and scripts elsewhere.
 
 ## Conventions
 

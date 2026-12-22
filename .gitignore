@@ -12,6 +12,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Local builds (the store captures build into build/capture, see appstore/README.md)
+build/
+
 # Native
 .kotlin/
 *.orig.*
