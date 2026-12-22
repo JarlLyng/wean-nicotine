@@ -22,7 +22,7 @@ Reduce snus at your pace
   <img src="appstore/1.7.2/iphone-6.9-2.png" alt="Progress without the pressure. The Progress screen, last week's daily bars with every day within the plan, 26 pouches avoided and the money saved." width="240">
 </p>
 
-Wean Nicotine is for people who would rather cut down on snus and nicotine pouches a little at a time than stop overnight. You pick a pace, and your daily allowance steps down each week, in whole pouches. One tap logs a pouch or a craving you let pass, and a day over the limit is simply logged, with no streak to break and nothing to make up. Progress counts the pouches you've avoided and, if you add a price, the money saved. Your log stays on your iPhone, with no account, until you export it yourself.
+Wean Nicotine is for people who would rather cut down on snus and nicotine pouches a little at a time than stop overnight. You pick a pace, and your daily allowance steps down each week, in whole pouches. One tap logs a pouch or a craving you let pass, and a day over the limit is simply logged, with no streak to break and nothing to make up. Progress counts the pouches you've avoided and, if you add a price, the money saved. Your log stays on your phone, with no account, until you export it yourself.
 
 ## For developers
 
@@ -90,7 +90,7 @@ The App Store screenshots are made as [`appstore/README.md`](appstore/README.md)
 
 ### How it is put together
 
-Expo SDK 58 (React Native 0.88, New Architecture, iOS 16.4 or later), Expo Router, SQLite through `expo-sqlite` for everything the app stores, local notifications, and Sentry for crash reports. There is no backend. The app is iPhone only; the web target only renders the UI for design previews.
+Expo SDK 58 (React Native 0.88, New Architecture, iOS 16.4 or later, Android 7.0 or later), Expo Router, SQLite through `expo-sqlite` for everything the app stores, local notifications, and Sentry for crash reports. There is no backend. The app runs on iPhone and Android; the web target only renders the UI for design previews.
 
 ```
 app/

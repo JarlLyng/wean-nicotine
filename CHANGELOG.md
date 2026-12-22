@@ -7,19 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Android no longer declares portrait as a required hardware feature (#456). `orientation: 'portrait'` made Android treat `android.hardware.screen.portrait` as required, so Google Play could filter out devices that don't report it and warned at each production release. A config plugin (`plugins/withPortraitNotRequired.js`) declares it with `required="false"`; the app still runs in portrait. Android versionCode 20.
-
 ## [1.8.0] - 2026-11-18
 
-iOS build 28. Crash reports no longer tell one phone from another, the app counts two features anonymously, and Wean now needs iOS 16.4 or later.
+iOS build 28, live in the App Store since 2026-11-24. Android versionCode 20, live on Google Play since 2026-12-22. Crash reports no longer tell one phone from another, the app counts two features anonymously, and Wean now needs iOS 16.4 or later.
 
 ### Changed
 
 - **A few anonymous feature counts.** The app counts that something was logged and that the plan was opened to edit, so I can see which features help. A count carries no user and nothing from your log, not even whether it was a pouch or a craving. (#448)
 - **Crash reports no longer tell one phone from another.** Each report used to carry a random ID for the installation, and on iPhone also a value worked out from the phone's vendor ID. Reports now have the same anonymous user on every phone and leave those IDs out, and the app no longer records sessions. The app also stops asking Expo for updates at launch, a request that carried another random ID, so fixes come through the App Store. (#444)
 - **Wean needs iOS 16.4 or later.** It is built on Expo SDK 58, which builds with Xcode 27 and Apple's scene life cycle, as App Store uploads need from April 2027. iPhones that cannot run iOS 16.4 (iPhone 6s, 7 and the first SE) keep the version they have. (#352)
+- Android no longer declares portrait as a required hardware feature (#456). `orientation: 'portrait'` made Android treat `android.hardware.screen.portrait` as required, so Google Play could filter out devices that don't report it and warned at each production release. A config plugin (`plugins/withPortraitNotRequired.js`) declares it with `required="false"`; the app still runs in portrait. Android versionCode 20.
 
 ### Internal
 
