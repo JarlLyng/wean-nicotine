@@ -18,7 +18,7 @@ deliberately non-judgmental. It serves _reducers_, not _quitters_.
 - **Platform:** iPhone and Android, built with Expo / React Native (the portfolio's one non-SwiftUI
   app, by choice). Android package `com.iamjarl.weannicotine`.
 - **Status:** 1.8.0 (iOS build 28) live on the App Store since 2026-11-24, app ID 6758867485.
-  1.7.2 (versionCode 18) live on Google Play since 2026-11-23.
+  1.8.0 (versionCode 20) live on Google Play since 2026-12-22.
   `app.config.js` holds the build numbers; release history is in `CHANGELOG.md`.
 
 ## Boundaries: work only in this repo
