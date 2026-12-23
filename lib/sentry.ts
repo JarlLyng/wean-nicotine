@@ -130,15 +130,17 @@ type AnonymizableEvent = {
 /**
  * Remove what could tell one phone or installation apart from an event (#444):
  * the user becomes the shared one, and the device ID (Android: the installation
- * ID) and the device/app hash (iOS: built from the vendor identifier) are
+ * ID), the boot time (Android: the exact moment the phone was last started,
+ * #488) and the device/app hash (iOS: built from the vendor identifier) are
  * dropped. These ride along on JavaScript events through the device context the
  * native SDK hands over. Exported for unit testing.
  */
 export function anonymizeEvent<E extends AnonymizableEvent>(event: E): E {
   event.user = { ...SHARED_SENTRY_USER };
   const device = event.contexts?.device;
-  if (device && 'id' in device) {
+  if (device) {
     delete device.id;
+    delete device.boot_time;
   }
   const app = event.contexts?.app;
   if (app && 'device_app_hash' in app) {

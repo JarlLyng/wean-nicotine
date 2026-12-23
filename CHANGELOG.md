@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Android: most crash reports no longer say when the phone was last started.** Sentry's software adds that time, down to the millisecond, and it was only removed when the report arrived. The app now takes it out before sending. A crash in Android's own code can't be changed by the app, so there it's still removed on arrival. (#488)
+
 ## [1.8.0] - 2026-11-18
 
 iOS build 28, live in the App Store since 2026-11-24. Android versionCode 20, live on Google Play since 2026-12-22. Crash reports no longer tell one phone from another, the app counts two features anonymously, and Wean now needs iOS 16.4 or later.
