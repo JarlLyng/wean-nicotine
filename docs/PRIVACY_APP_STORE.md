@@ -45,8 +45,11 @@ Only Sentry receives anything, and only from builds with a DSN:
 
 - errors and crashes, with stack traces and breadcrumbs (route names; touch and console text is
   scrubbed by `scrubBreadcrumb`);
-- device and app context: model, OS version, app version and build, free memory and storage, and the
-  phone's language, region and time zone (Sentry's SDKs add those three by themselves);
+- device and app context, which Sentry's SDKs add by themselves and the privacy page names: app version,
+  build and start time, open screen, model, OS version, screen size, orientation, processor, memory,
+  battery level and charging, type of network, language, region and time zone. iOS adds thermal state
+  and Low Power Mode; Android adds storage, battery temperature and the app's permissions. Read a
+  report again after an SDK upgrade, and change the page if the list grows;
 - performance traces for 20% of screen loads and app starts;
 - **two anonymous feature counts** (`countFeatureUse`): `log_entry_saved`, for any log entry, and
   `edit_plan_opened`. Each carries the app version, environment and SDK, and the time it happened.
@@ -62,6 +65,8 @@ What doesn't leave the phone:
   `contexts.device.id` (Android) and `contexts.app.device_app_hash` (iOS) from JavaScript events.
   For events made natively (a native crash, an ANR), a Sentry Advanced Data Scrubbing rule removes
   the same two fields on arrival, before anything is stored.
+- **No boot time stored.** sentry-android adds `contexts.device.boot_time`, the exact time the phone
+  was last started. It does leave the phone; an Advanced Data Scrubbing rule removes it on arrival.
 - **No sessions** (`enableAutoSessionTracking: false`), since a session carries the installation ID.
 - **No IP address** in a report (`sendDefaultPii: false`). Sentry's "Prevent Storing of IP Addresses"
   decides what it stores from the request itself.

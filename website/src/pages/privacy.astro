@@ -59,17 +59,27 @@ const lastUpdated = '2026-12-23';
 			<h2>Third‑party services</h2>
 			<p>
 				If enabled in the build, Wean Nicotine uses <strong>Sentry</strong> for crash and error reporting to help us
-				improve app stability. Sentry receives exception messages, stack traces, and basic device/app context
-				(app version, device model, OS version, and the phone's language, region and time zone) plus screen-transition timing for performance monitoring.
+				improve app stability.
 				Your pouch logs, plan settings, baseline, price, currency, and triggers are <em>never</em> sent to Sentry.
 				This is enforced both by how we call Sentry and by an automatic scrubber that strips known sensitive
 				fields before transmission. We do not use Sentry for advertising.
 			</p>
 			<p>
-				Nothing in a report tells one phone from another. Every report carries the same user, “anonymous”, on every
-				phone. Sentry's software would add a random ID for each installation, and on iPhone a hash made from the ID
-				iOS gives each app maker for your phone. Both are removed before a report is stored, by the app or, for a
-				crash in the phone's own code, by Sentry as the report arrives. The app doesn't record sessions.
+				A report says what went wrong and where in the code, which screens you had opened and when you tapped, but not
+				what the button said. Sentry's software also adds facts about the phone at that moment. They can be the app
+				version and when the app was started, the model and OS version, screen size and orientation, processor and
+				memory, battery level and whether the phone is charging, the type of network (such as Wi‑Fi), and the phone's
+				language, region and time zone. On iPhone they can also be how warm the phone is and whether Low Power Mode is
+				on. On Android they can also be storage space, battery temperature and which permissions the app has. The app
+				also sends how long it took to start and to change screens, with the same kind of facts.
+			</p>
+			<p>
+				No ID in a report points to you or your phone. Every report carries the same user, “anonymous”, on every
+				phone, and the other IDs are random ones made for one report or one launch of the app. Sentry's software would
+				add a random ID for each installation, and on iPhone a hash made from the ID iOS gives each app maker for your
+				phone. Both are removed before a report is stored, by the app or, for a crash in the phone's own code, by
+				Sentry as the report arrives. On Android it also adds the time the phone was last started, which Sentry removes
+				as the report arrives. The app doesn't record sessions.
 			</p>
 			<p>
 				The app also sends a few anonymous counts of which features are used, so we can see what helps. A count says
