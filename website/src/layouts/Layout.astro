@@ -14,7 +14,7 @@
 import '../styles/global.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import StoreButton from '../components/StoreButton.astro';
-import { COMPANY_NAME, GOOGLE_PLAY_LISTING, GOOGLE_PLAY_PRICES, SITE_NAME } from '../lib/site';
+import { COMPANY_NAME, SITE_NAME } from '../lib/site';
 import smartAppBanner from '../store/wean-nicotine.head.html?raw';
 import { getLangFromUrl, languageLinks, useTranslations, useTranslatedPath } from '../i18n/utils';
 import { languages } from '../i18n/ui';
@@ -103,15 +103,14 @@ const ogImageAlt = ogImage
 	? `${SITE_NAME}, reduce snus and nicotine pouches step by step`
 	: `${SITE_NAME}: A gentler way to quit nicotine. Beside it, the Today screen with a daily allowance of 6 pouches, 2 used.`;
 
-// The Offer comes from the design system's registry, in the currency of the
-// storefront this locale quotes (#393), so it always matches the facts line.
-const offers = import.meta.glob<Record<string, string>>('../store/*.offer.json', {
+// The Offers, one per store (#484), come from the design system's registry, in
+// the currency of the storefront this locale quotes (#393), so they always match
+// the facts line.
+const offers = import.meta.glob<Record<string, string>[]>('../store/*.offer.json', {
 	import: 'default',
 	eager: true,
 });
 const offer = offers[`../store/wean-nicotine.${lang}.offer.json`] ?? offers['../store/wean-nicotine.en.offer.json'];
-// Google Play is a separate purchase, so it is an Offer of its own (#482).
-const playOffer = { '@type': 'Offer', ...GOOGLE_PLAY_PRICES[lang], url: GOOGLE_PLAY_LISTING };
 
 const appData: Record<string, unknown> = {
 	'@context': 'https://schema.org',
@@ -121,9 +120,9 @@ const appData: Record<string, unknown> = {
 	applicationCategory: 'HealthApplication',
 	description: 'A calm, private app for reducing snus and nicotine pouches gradually with daily tracking, craving support tools, and weekly progress.',
 	url: new URL('/', Astro.site).toString(),
-	offers: [offer, playOffer],
-	downloadUrl: offer.url,
-	installUrl: offer.url,
+	offers: offer,
+	downloadUrl: offer.map((o) => o.url),
+	installUrl: offer.map((o) => o.url),
 };
 const year = new Date().getFullYear();
 ---

@@ -1,33 +1,28 @@
 ---
 /**
  * The design system's store button (#393), rendered into the served HTML so
- * crawlers and AI assistants see the badge, link and facts without JavaScript.
+ * crawlers and AI assistants see the badges, links and facts without JavaScript.
+ * Wean is in two stores (#484): the App Store's badge first, then Google Play's.
  *
  * The fragments in src/store/ are generated in iamjarl-design from its app
- * registry and copied in by scripts/sync-design.mjs: price, OS floor, campaign
- * link and the store-click event all come from there. Do not hand-write a
+ * registry and copied in by scripts/sync-design.mjs: price, OS floors, campaign
+ * links and the store-click events all come from there. Do not hand-write a
  * store link, price or OS line next to one of these. The site is light only
- * (#396), so every badge is the black one.
+ * (#396), so the App Store's badge is the black one.
  *
- * The one exception is the Google Play line under the badge (#482): plain text,
- * no logo, no price. The registry has one store per app, so the fragments can't
- * carry it yet. It goes when they do (iamjarl-design#127).
- *
- * - hero: the page's main badge, with the facts line.
+ * - hero: the page's main badges, with the facts line.
  * - midpage: a later repeat further down, so the click says where it was.
- * - footer: the closing badge above the footer.
+ * - footer: the closing badges above the footer.
  * - nav: <ij-nav>'s Download button. Rendered bare, because a slotted element
- *   has to be the nav's own child.
+ *   has to be the nav's own child. It is one link, to the App Store; <ij-nav>
+ *   sends an Android visitor to Google Play.
  */
 import type { Locale } from '../i18n/translations';
-import { useTranslations } from '../i18n/utils';
-import { storeTracking } from '../lib/analytics';
-import { GOOGLE_PLAY_URL } from '../lib/site';
 
 interface Props {
 	locale: Locale;
 	placement?: 'hero' | 'midpage' | 'footer' | 'nav';
-	/** Centre the badge and facts line, for a centred section. */
+	/** Centre the badges and facts line, for a centred section. */
 	align?: 'start' | 'center';
 }
 
@@ -41,18 +36,12 @@ const fragments = import.meta.glob<string>('../store/*.html', {
 const suffix = { hero: '.black', midpage: '.midpage.black', footer: '.footer.black', nav: '.nav' }[placement];
 const html = fragments[`../store/wean-nicotine.${locale}${suffix}.html`];
 if (!html) throw new Error(`No store fragment for ${locale} ${placement}; run scripts/sync-design.mjs`);
-const t = useTranslations(locale);
 ---
 
 {
 	placement === 'nav' ? (
 		<Fragment set:html={html} />
 	) : (
-		<div class:list={['store-cta', align === 'center' && 'store-cta--center']}>
-			<Fragment set:html={html} />
-			<p class="store-cta__play">
-				{t('store.alsoOn')}{' '}<a href={GOOGLE_PLAY_URL} {...storeTracking(placement, locale, 'google-play')}>Google Play</a>
-			</p>
-		</div>
+		<div class:list={['store-cta', align === 'center' && 'store-cta--center']} set:html={html} />
 	)
 }

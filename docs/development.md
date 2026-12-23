@@ -53,16 +53,11 @@ The steps are in the README. Beyond them:
 
 ## Store facts on the website
 
-The store button, the facts line (price, OS floor), the campaign link and the JSON-LD `Offer` come
+The store buttons, the facts line (price, OS floors), the campaign links and the JSON-LD `Offer`s come
 from the design system's registry: fragments in `website/src/store/`, rendered by
 `StoreButton.astro`. `node website/scripts/sync-design.mjs vX.Y.Z` refreshes them, along with the
 design system's kit, Wean's identity and the waterline for the tidal-flats photo, all served from
 the site itself. Never hand-write a price or a store link next to a call to action.
-
-The one exception is Google Play (#482). The registry has one store per app, so `StoreButton.astro`
-writes a plain text line under the badge, without a price, and `website/src/lib/site.ts` holds the
-link and the prices for the second JSON-LD `Offer`. All of it goes when the registry knows Google Play
-(JarlLyng/iamjarl-design#127).
 
 The live price and version for a storefront:
 `curl -s 'https://itunes.apple.com/lookup?id=6758867485&country=us'` (swap the country). Google Play's

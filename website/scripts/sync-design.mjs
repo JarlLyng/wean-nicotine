@@ -2,7 +2,7 @@
 /**
  * Copy what the site uses from the IAMJARL design system into the site (#393, #396).
  *
- *   node scripts/sync-design.mjs v1.43.1
+ *   node scripts/sync-design.mjs v1.45.0
  *
  * One release, all of it:
  *
@@ -15,9 +15,10 @@
  *   photos themselves are Unsplash's, not the design system's, and live in
  *   src/assets/site/. The footer's cross-links come along too, so they are in
  *   the served HTML.
- * - src/store/ and public/badges/: the store button for each locale, from the
- *   design system's app registry, so the price, the OS floor, the campaign link
- *   and the click event have one source. StoreButton.astro renders them.
+ * - src/store/ and public/badges/: the store buttons for each locale, the App
+ *   Store's and Google Play's, from the design system's app registry, so the
+ *   price, the OS floors, the campaign links and the click events have one
+ *   source. StoreButton.astro renders them.
  *
  * The site loads nothing from a third party (check-build.mjs holds it to that),
  * so instead of jsDelivr links with integrity attributes, each file the release
@@ -25,7 +26,7 @@
  * is written. A file that does not match stops the sync.
  *
  * Two changes on the way in, both to URLs: the font sheet points at the font
- * file beside it, and the store fragments' badges point at /badges/. The link
+ * file beside it, and the store fragments' badges point at /badges/. The links
  * and the facts line stay as generated, so a check against the registry holds.
  *
  * Run it again with a newer tag when the design system changes, and commit
@@ -137,7 +138,12 @@ for (const loc of Object.keys(LOCALES)) {
   out.set(`src/design/cross-links.${loc}.html`, await fetchBytes(`dist/footers/${source}`));
 }
 
-// The store button. The page is light only, so it takes the black badge.
+// The store buttons. The page is light only, so it takes the App Store's black
+// badge. Google Play's comes in one colour.
+const BADGES = Object.values(LOCALES).flatMap((code) => [
+  `app-store-black-${code}.svg`,
+  `google-play-${code}.svg`,
+]);
 const selfHost = (html) => {
   // Since v1.32.2 the fragments name the design system's own copy path.
   const local = html.replaceAll(`/assets/iamjarl-design@${TAG}/badges/`, '/badges/');
@@ -146,7 +152,7 @@ const selfHost = (html) => {
   // buttons without a picture (#479). The store link itself (href) is allowed
   // to leave the site; it is a link, not a load.
   const loaded = [...local.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
-  const badges = Object.values(LOCALES).map((code) => `/badges/app-store-black-${code}.svg`);
+  const badges = BADGES.map((name) => `/badges/${name}`);
   const unknown = loaded.filter((url) => !badges.includes(url));
   if (unknown.length)
     throw new Error(`a fragment loads something the site does not have: ${unknown.join(', ')}`);
@@ -164,8 +170,7 @@ for (const loc of Object.keys(LOCALES)) {
   out.set(`src/store/${offer}`, await fetchBytes(`dist/store/${offer}`));
 }
 out.set(`src/store/${APP}.head.html`, await fetchBytes(`dist/store/${APP}.head.html`));
-for (const code of Object.values(LOCALES)) {
-  const name = `app-store-black-${code}.svg`;
+for (const name of BADGES) {
   out.set(`public/badges/${name}`, await fetchBytes(`badges/${name}`));
 }
 

@@ -1,6 +1,14 @@
-{
-  "@type": "Offer",
-  "price": "29.00",
-  "priceCurrency": "DKK",
-  "url": "https://apps.apple.com/app/id6758867485"
-}
+[
+  {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "DKK",
+    "url": "https://apps.apple.com/app/id6758867485"
+  },
+  {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "DKK",
+    "url": "https://play.google.com/store/apps/details?id=com.iamjarl.weannicotine"
+  }
+]

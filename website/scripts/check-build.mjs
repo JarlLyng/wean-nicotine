@@ -22,9 +22,10 @@
  *    the event is store-click with store, placement and locale; and the site
  *    loads nothing from a third-party host (jsDelivr, Apple's badge service,
  *    Google Fonts), since fonts and badges are self-hosted.
- *  - Google Play links (#482) without the site's referrer or the same click
- *    event, a store button without its Google Play line, and a page whose
- *    JSON-LD doesn't offer the app in both stores.
+ *  - Google Play links (#482, #484) without the site's referrer or the same
+ *    click event, a store button without its Google Play badge, a nav button
+ *    that can't send an Android visitor there, and a page whose JSON-LD
+ *    doesn't offer the app in both stores.
  *  - a price written by hand in a page's text (#399). The registry's price
  *    belongs in the store button's facts line and the JSON-LD Offer only; a
  *    hand-written copy is how #381's wrong FAQ price shipped.
@@ -181,10 +182,20 @@ for (const file of files.sort()) {
   }
 }
 
-// The Google Play line stands under every store button but the nav's (#482),
-// with the site's referrer and the same event, so Play and Umami can both tell
-// where a visit came from. Each page's JSON-LD offers the app in both stores.
+// Google Play's badge stands beside the App Store's in every store button
+// (#484), with the site's referrer and the same event, so Play and Umami can
+// both tell where a visit came from. The nav has one link, and carries Google
+// Play's address for <ij-nav> to use on Android. Each page's JSON-LD offers the
+// app in both stores.
 const PLAY_ID = 'com.iamjarl.weannicotine';
+const isPlayLink = (attribute) => {
+  const url = new URL(attribute.replace(/&(?:amp|#38);/g, '&'));
+  return (
+    url.origin === 'https://play.google.com' &&
+    url.searchParams.get('id') === PLAY_ID &&
+    url.searchParams.get('referrer') === 'utm_source=site&utm_medium=web'
+  );
+};
 for (const file of files.sort()) {
   const html = readFileSync(join(DIST, file), 'utf8');
   const placed = { 'app-store': [], 'google-play': [] };
@@ -194,12 +205,11 @@ for (const file of files.sort()) {
   }
   if (placed['app-store'].join() !== placed['google-play'].join())
     problems.push(
-      `${file}: store buttons at [${placed['app-store']}], but Google Play lines at [${placed['google-play']}]`,
+      `${file}: store buttons at [${placed['app-store']}], but Google Play badges at [${placed['google-play']}]`,
     );
   for (const [tag] of html.matchAll(/<a\s[^>]*href="https:\/\/play\.google\.com[^"]*"[^>]*>/g)) {
-    const href = tag.match(/href="([^"]*)"/)[1].replace(/&(?:amp|#38);/g, '&');
-    const q = new URL(href).searchParams;
-    if (q.get('id') !== PLAY_ID || q.get('referrer') !== 'utm_source=site&utm_medium=web')
+    const href = tag.match(/href="([^"]*)"/)[1];
+    if (!isPlayLink(href))
       problems.push(`${file}: Google Play link without the app's ID or the site's referrer: ${href}`);
     if (
       !/data-umami-event="store-click"/.test(tag) ||
@@ -208,6 +218,11 @@ for (const file of files.sort()) {
       !/data-umami-event-locale="[^"]+"/.test(tag)
     )
       problems.push(`${file}: Google Play link without the store-click event, placement or locale`);
+  }
+  for (const [tag] of html.matchAll(/<a\s[^>]*data-umami-event-placement="nav"[^>]*>/g)) {
+    const android = tag.match(/data-ij-android="([^"]*)"/)?.[1];
+    if (!android || !isPlayLink(android))
+      problems.push(`${file}: the nav's store link has no Google Play address for Android`);
   }
   const app = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => JSON.parse(m[1]))
@@ -234,10 +249,12 @@ for (const file of [...files, ...globSync('**/*.css', { cwd: DIST })].sort()) {
 // price change without being edited.
 const amounts = new Set();
 for (const offerFile of globSync('src/store/*.offer.json')) {
-  const price = String(JSON.parse(readFileSync(offerFile, 'utf8')).price);
-  const [whole, cents = ''] = price.split('.');
-  for (const sep of ['.', ',']) amounts.add(cents ? `${whole}${sep}${cents}` : whole);
-  if (/^0*$/.test(cents)) amounts.add(whole);
+  // One Offer per store, and the two can have different prices.
+  for (const { price } of JSON.parse(readFileSync(offerFile, 'utf8'))) {
+    const [whole, cents = ''] = String(price).split('.');
+    for (const sep of ['.', ',']) amounts.add(cents ? `${whole}${sep}${cents}` : whole);
+    if (/^0*$/.test(cents)) amounts.add(whole);
+  }
 }
 const amount = [...amounts].map((a) => a.replace(/[.,]/g, '[.,]')).join('|');
 const HAND_PRICE = new RegExp(

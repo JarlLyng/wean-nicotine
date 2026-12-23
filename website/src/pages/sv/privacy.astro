@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { ALL_LOCALES } from '../../i18n/ui';
 import { COMPANY_NAME, SITE_URL, SUPPORT_EMAIL } from '../../lib/site';
 
-const lastUpdated = '2026-11-24';
+const lastUpdated = '2026-12-23';
 ---
 
 <Layout
@@ -80,7 +80,7 @@ const lastUpdated = '2026-11-24';
 			<p>
 				Den här webbplatsen (<a href={SITE_URL}>{SITE_URL}</a>) använder <strong>Umami</strong>, ett
 				integritetsvänligt webbanalysverktyg, för att förstå vilka sidor som besöks, vilka källor som skickar
-				trafik och vilka nedladdningslänkar som klickas. Umami sätter inga cookies, samlar inte in personuppgifter och spårar inte användare mellan webbplatser. Ett klick på en App Store-länk registrerar bara själva händelsen, vilken butik länken leder till, var på sidan länken satt och sidans språk. Alla fyra är fasta värden som väljs när sidan byggs, och ingenting läses av från dig eller din enhet. Länkar till App Store har också en fast kampanjmärkning (<code>ct=site</code>) som är densamma för alla besökare. Den låter Apples App Store Connect visa oss sammanlagt hur många besök och nedladdningar som kom från den här webbplatsen, och den säger ingenting om dig.
+				trafik och vilka nedladdningslänkar som klickas. Umami sätter inga cookies, samlar inte in personuppgifter och spårar inte användare mellan webbplatser. Ett klick på en länk till App Store eller Google Play registrerar bara själva händelsen, vilken butik länken leder till, var på sidan länken satt och sidans språk. Alla fyra är fasta värden som väljs när sidan byggs, med ett undantag. Om din webbläsare säger att du använder Android leder nedladdningsknappen i menyn till Google Play i stället för App Store, och då står det Google Play i klicket. Inget annat i de fyra värdena kommer från dig eller din enhet. Länkar till App Store har också en fast kampanjmärkning (<code>ct=site</code>), och länkar till Google Play har en motsvarande (<code>utm_source=site</code>). De är desamma för alla besökare. De låter App Store Connect och Google Play Console visa oss sammanlagt hur många besök och nedladdningar som kom från den här webbplatsen, och de säger ingenting om dig.
 				Det påverkar inte själva appen, endast den här marknadsföringssidan.
 			</p>
 
