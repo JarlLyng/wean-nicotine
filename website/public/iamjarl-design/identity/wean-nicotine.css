@@ -1,5 +1,5 @@
 /* IAMJARL identity for Wean Nicotine: generated, do not edit */
-/* design system v1.32.1. Light only: this sheet holds the site in that mode whatever the visitor's setting. */
+/* design system v1.43.1. Light only: this sheet holds the site in that mode whatever the visitor's setting. */
 /* Display face: Instrument Sans (OFL-1.1). Self-host it; see design.md. */
 
 :root {
@@ -40,11 +40,16 @@
     --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
     --ij-color-surface-default: #FFFFFF;
     --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+    --ij-color-surface-overlay: #FFFFFF;
     --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
     --ij-color-border-default: rgba(0, 0, 0, 0.16);
     --ij-color-state-success: #2E7D32;
     --ij-color-state-warning: #C2410C;
     --ij-color-state-error: #D70015;
+    --ij-color-category-blue: #AFCBFF;
+    --ij-color-category-teal: #7FDFCF;
+    --ij-color-category-amber: #EAC582;
+    --ij-color-category-rose: #FFB2BF;
     --ij-color-bg-app: #E6ECEF;
     --ij-color-bg-card: #F5F8F9;
     --ij-color-surface-default: #F5F8F9;
@@ -80,11 +85,16 @@
   --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
   --ij-color-surface-default: #FFFFFF;
   --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+  --ij-color-surface-overlay: #FFFFFF;
   --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
   --ij-color-border-default: rgba(0, 0, 0, 0.16);
   --ij-color-state-success: #2E7D32;
   --ij-color-state-warning: #C2410C;
   --ij-color-state-error: #D70015;
+  --ij-color-category-blue: #AFCBFF;
+  --ij-color-category-teal: #7FDFCF;
+  --ij-color-category-amber: #EAC582;
+  --ij-color-category-rose: #FFB2BF;
   --ij-color-bg-app: #E6ECEF;
   --ij-color-bg-card: #F5F8F9;
   --ij-color-surface-default: #F5F8F9;
