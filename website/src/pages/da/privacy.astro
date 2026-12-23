@@ -55,7 +55,7 @@ const lastUpdated = '2026-12-23';
 
 			<h2>Tredjepartstjenester</h2>
 			<p>
-				Hvis det er aktiveret i buildet, bruger Wean Nicotine <strong>Sentry</strong> til fejlrapportering for at hjælpe os med at forbedre appens stabilitet. Sentry modtager fejldata og grundlæggende oplysninger til diagnostik (f.eks. app-version, enhedsmodel, operativsystem og et fejlspor) plus skærmskift-timing til performance-monitorering. Din poselog, planindstillinger, baseline, pris, valuta og triggere sendes <em>aldrig</em> til Sentry. Det håndhæves både af måden vi kalder Sentry på, og af en automatisk scrubber der fjerner kendte følsomme felter inden afsendelse. Vi bruger aldrig Sentry til reklame.
+				Hvis det er aktiveret i buildet, bruger Wean Nicotine <strong>Sentry</strong> til fejlrapportering for at hjælpe os med at forbedre appens stabilitet. Sentry modtager fejldata og grundlæggende oplysninger til diagnostik (f.eks. app-version, enhedsmodel, operativsystem, telefonens sprog, region og tidszone og et fejlspor) plus skærmskift-timing til performance-monitorering. Din poselog, planindstillinger, baseline, pris, valuta og triggere sendes <em>aldrig</em> til Sentry. Det håndhæves både af måden vi kalder Sentry på, og af en automatisk scrubber der fjerner kendte følsomme felter inden afsendelse. Vi bruger aldrig Sentry til reklame.
 			</p>
 			<p>
 				Intet i en rapport skelner én telefon fra en anden. Hver rapport har den samme bruger, “anonymous”, på alle telefoner. Sentrys software ville tilføje et tilfældigt ID for hver installation, og på iPhone en hash lavet af det ID, iOS giver hver app-udvikler for din telefon. Begge fjernes, før en rapport bliver gemt, af appen eller, ved et nedbrud i telefonens egen kode, af Sentry, når rapporten ankommer. Appen registrerer ikke sessioner.
@@ -72,7 +72,22 @@ const lastUpdated = '2026-12-23';
 
 			<h2>Webanalyse</h2>
 			<p>
-				Denne webside (<a href={SITE_URL}>{SITE_URL}</a>) bruger <strong>Umami</strong>, et privatlivsvenligt webanalyseværktøj, til at se hvilke sider der besøges, hvilke referrere der sender trafik, og hvilke downloadlinks der bliver klikket på. Umami sætter ingen cookies, indsamler ingen personlige data og sporer ikke brugere på tværs af sider. Et klik på et link til App Store eller Google Play registrerer kun selve hændelsen, hvilken butik linket fører til, hvor på siden linket sad, og sidens sprog. Alle fire er faste værdier valgt da siden blev bygget, med én undtagelse. Hvis din browser siger, at du er på Android, fører menuens downloadknap til Google Play i stedet for App Store, og så står der Google Play i klikket. Intet andet i de fire værdier kommer fra dig eller din enhed. Links til App Store har også et fast kampagnemærke (<code>ct=site</code>), og links til Google Play har et tilsvarende (<code>utm_source=site</code>). De er ens for alle besøgende. De lader App Store Connect og Google Play Console vise os samlet, hvor mange besøg og downloads der kom fra denne webside, og de siger intet om dig. Det påvirker ikke selve appen, kun denne marketingside.
+				Denne webside (<a href={SITE_URL}>{SITE_URL}</a>) bruger <strong>Umami</strong>, et privatlivsvenligt webanalyseværktøj, til at se hvilke sider der besøges, hvilke referrere der sender trafik, og hvilke downloadlinks der bliver klikket på. Umami sætter ingen cookies, gemmer intet på din enhed og kan ikke følge dig til andre websteder. Det påvirker ikke selve appen, kun denne marketingside.
+			</p>
+			<p>
+				Om et besøg gemmes sidens adresse og titel, hvor du kom fra, din browser, dit styresystem, typen af enhed, skærmstørrelse og sprog samt dit land, din region og din by. Hvis det link, du fulgte, har føjet noget til adressen, f.eks. et kampagnemærke eller et annoncenetværks klik-ID, bliver det gemt som en del af adressen.
+			</p>
+			<p>
+				Din IP-adresse bliver ikke gemt. Den bruges til at finde stedet og til at beregne et besøgsnummer, og derefter bliver den kasseret. Nummeret er lavet ud fra dette websted, din IP-adresse, din browser og en kode, der skifter hver dag ved midnat UTC. Det viser os, at flere sidevisninger samme dag kom fra den samme besøgende. Næste dag får du et nyt nummer, og det er forskelligt på hvert af vores websteder.
+			</p>
+			<p>
+				Et klik på et link til App Store eller Google Play gemmes med de samme oplysninger som et besøg, plus selve hændelsen, hvilken butik linket fører til, hvor på siden linket sad, og sidens sprog. De fire er faste værdier valgt da siden blev bygget, med én undtagelse. Hvis din browser siger, at du er på Android, fører menuens downloadknap til Google Play i stedet for App Store, og så står der Google Play i klikket. Intet andet i de fire værdier kommer fra dig eller din enhed.
+			</p>
+			<p>
+				Vi bruger vores egen udgave af Umami på <a href="https://umami-iamjarl.vercel.app/" rel="noopener noreferrer" target="_blank">umami-iamjarl.vercel.app</a>. Den kører på en server i USA hos hostingfirmaet Vercel, som ser din IP-adresse, som enhver webhost gør. Vi sælger ikke dataene og giver dem ikke videre til annoncenetværk.
+			</p>
+			<p>
+				Links til App Store har også et fast kampagnemærke (<code>ct=site</code>), og links til Google Play har et tilsvarende (<code>utm_source=site</code>). De er ens for alle besøgende. De lader App Store Connect og Google Play Console vise os samlet, hvor mange besøg og downloads der kom fra denne webside, og de siger intet om dig.
 			</p>
 
 			<h2>Datalagringstid</h2>

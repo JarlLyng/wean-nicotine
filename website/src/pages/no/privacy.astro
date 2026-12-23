@@ -60,7 +60,7 @@ const lastUpdated = '2026-12-23';
 			<p>
 				Hvis aktivert i utgivelsen, bruker Wean Nicotine <strong>Sentry</strong> for rapportering av feil og krasj for å hjelpe
 				oss med å forbedre appstabiliteten. Sentry mottar feilhendelser og grunnleggende enhets-/appkontekst
-				som er nødvendig for diagnostikk (for eksempel: appversjon, enhetsmodell, OS-versjon og krasj-sporing) pluss tidsmåling av skjermoverganger for ytelsesovervåking.
+				som er nødvendig for diagnostikk (for eksempel: appversjon, enhetsmodell, OS-versjon, telefonens språk, region og tidssone og krasj-sporing) pluss tidsmåling av skjermoverganger for ytelsesovervåking.
 				Poseloggene dine, planinnstillinger, utgangspunkt, pris, valuta og triggere sendes <em>aldri</em> til Sentry. Dette sikres både av måten vi kaller Sentry på, og av en automatisk scrubber som fjerner kjente sensitive felter før sending. Vi bruker ikke Sentry for annonsering.
 			</p>
 			<p>
@@ -80,9 +80,22 @@ const lastUpdated = '2026-12-23';
 			<p>
 				Dette nettstedet (<a href={SITE_URL}>{SITE_URL}</a>) bruker <strong>Umami</strong>, et personvern­vennlig
 				webanalyseverktøy, for å forstå hvilke sider som besøkes, hvilke kilder som sender trafikk og hvilke
-				nedlastingslenker som klikkes. Umami
-				setter ingen informasjonskapsler, samler ikke inn personopplysninger og sporer ikke brukere på tvers av
-				nettsteder. Et klikk på en lenke til App Store eller Google Play registrerer bare selve hendelsen, hvilken butikk lenken går til, hvor på siden lenken satt, og sidens språk. Alle fire er faste verdier valgt da siden ble bygget, med ett unntak. Hvis nettleseren din sier at du er på Android, går nedlastingsknappen i menyen til Google Play i stedet for App Store, og da står det Google Play i klikket. Ingenting annet i de fire verdiene kommer fra deg eller enheten din. Lenker til App Store har også en fast kampanjemerking (<code>ct=site</code>), og lenker til Google Play har en tilsvarende (<code>utm_source=site</code>). De er like for alle besøkende. De lar App Store Connect og Google Play Console vise oss samlet hvor mange besøk og nedlastinger som kom fra dette nettstedet, og de sier ingenting om deg. Det påvirker ikke appen selv, kun denne markedsføringssiden.
+				nedlastingslenker som klikkes. Umami setter ingen informasjonskapsler, lagrer ingenting på enheten din og kan ikke følge deg til andre nettsteder. Det påvirker ikke appen selv, kun denne markedsføringssiden.
+			</p>
+			<p>
+				Om et besøk lagres sidens adresse og tittel, hvor du kom fra, nettleseren din, operativsystemet, typen enhet, skjermstørrelse og språk, og landet, regionen og byen du er i. Hvis lenken du fulgte har lagt noe til adressen, for eksempel en kampanjemerking eller en klikk-ID fra et annonsenettverk, lagres det som en del av adressen.
+			</p>
+			<p>
+				IP-adressen din lagres ikke. Den brukes til å finne stedet og til å beregne et besøksnummer, og deretter forkastes den. Nummeret er laget av dette nettstedet, IP-adressen din, nettleseren din og en kode som skifter hver dag ved midnatt UTC. Det viser oss at flere sidevisninger samme dag kom fra den samme besøkende. Neste dag får du et nytt nummer, og det er forskjellig på hvert av nettstedene våre.
+			</p>
+			<p>
+				Et klikk på en lenke til App Store eller Google Play lagres med de samme opplysningene som et besøk, pluss selve hendelsen, hvilken butikk lenken går til, hvor på siden lenken satt, og sidens språk. De fire er faste verdier valgt da siden ble bygget, med ett unntak. Hvis nettleseren din sier at du er på Android, går nedlastingsknappen i menyen til Google Play i stedet for App Store, og da står det Google Play i klikket. Ingenting annet i de fire verdiene kommer fra deg eller enheten din.
+			</p>
+			<p>
+				Vi bruker vår egen utgave av Umami på <a href="https://umami-iamjarl.vercel.app/" rel="noopener noreferrer" target="_blank">umami-iamjarl.vercel.app</a>. Den kjører på en server i USA hos hostingfirmaet Vercel, som ser IP-adressen din slik enhver webhost gjør. Vi selger ikke dataene og gir dem ikke videre til annonsenettverk.
+			</p>
+			<p>
+				Lenker til App Store har også en fast kampanjemerking (<code>ct=site</code>), og lenker til Google Play har en tilsvarende (<code>utm_source=site</code>). De er like for alle besøkende. De lar App Store Connect og Google Play Console vise oss samlet hvor mange besøk og nedlastinger som kom fra dette nettstedet, og de sier ingenting om deg.
 			</p>
 
 			<h2>Datalagring</h2>
