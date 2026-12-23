@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Android: most crash reports no longer say when the phone was last started.** Sentry's software adds that time, down to the millisecond, and it was only removed when the report arrived. The app now takes it out before sending. A crash in Android's own code can't be changed by the app, so there it's still removed on arrival. (#488)
+- **Android: error and performance reports no longer say when the phone was last started.** Sentry's software adds that time, down to the millisecond, and it was only removed when the report arrived. The app now takes it out before sending. The app's filter doesn't see a crash in Android's own code, so there it's still removed on arrival. (#488)
 
 ## [1.8.0] - 2026-11-18
 
