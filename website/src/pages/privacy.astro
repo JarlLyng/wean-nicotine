@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { ALL_LOCALES } from '../i18n/ui';
 import { COMPANY_NAME, SITE_URL, SUPPORT_EMAIL } from '../lib/site';
 
-const lastUpdated = '2026-11-24';
+const lastUpdated = '2026-12-23';
 ---
 
 <Layout
@@ -95,16 +95,17 @@ const lastUpdated = '2026-11-24';
 			<ul>
 				<li><strong>No cookies.</strong> Umami does not store any cookie or local-storage entry on your device.</li>
 				<li><strong>No personal data.</strong> No IP addresses, fingerprints, or unique IDs are collected. Page-view counts, referrer hostnames and download-link clicks are recorded in aggregate.</li>
-				<li><strong>What a click records.</strong> Clicking a link to the App Store sends the event name, which store the link points to, where on the page it sat (one of: header, hero, mid-page, footer, in-article) and the page's language. All four are fixed values chosen when the site is built. Nothing is read from you or your device.</li>
+				<li><strong>What a click records.</strong> Clicking a link to the App Store or Google Play sends the event name, which store the link points to, where on the page it sat (one of: header, hero, mid-page, footer, in-article) and the page's language. All four are fixed values chosen when the site is built, with one exception. If your browser says you are on Android, the download button in the menu goes to Google Play instead of the App Store, and the click says Google Play. Nothing else in those four values comes from you or your device.</li>
 				<li><strong>No cross-site tracking.</strong> Umami cannot follow you to other sites and does not feed any ad network.</li>
 				<li><strong>No GDPR consent banner.</strong> Because nothing personal is collected and no cookie is set, no consent is required under GDPR / ePrivacy. We deliberately avoid the cookie wall.</li>
 				<li><strong>Self-hosted instance</strong> at <a href="https://umami-iamjarl.vercel.app/" rel="noopener noreferrer" target="_blank">umami-iamjarl.vercel.app</a>. No third party receives the data.</li>
 			</ul>
 			<p>
-				Links to the App Store also carry a campaign tag (<code>ct=site</code>) that is the same for every visitor. It lets
-				Apple's App Store Connect show us, in aggregate, how many App Store visits and downloads started from this website.
-				The tag is fixed when the site is built and says nothing about you. What the App Store itself records is covered by
-				Apple's privacy policy.
+				Links to the App Store also carry a campaign tag (<code>ct=site</code>), and links to Google Play carry a similar one
+				(<code>utm_source=site</code>). They are the same for every visitor. They let App Store Connect and Google Play Console
+				show us, in aggregate, how many store visits and downloads started from this website. The tags are fixed when the site
+				is built and say nothing about you. What the stores themselves record is covered by Apple's and Google's privacy
+				policies.
 			</p>
 
 			<h2>Data retention</h2>

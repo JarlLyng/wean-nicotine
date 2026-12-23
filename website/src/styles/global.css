@@ -121,3 +121,7 @@ h2 {
 .store-cta--center .ij-store {
   align-items: center;
 }
+/* On a narrow phone the badges stand one above the other (#484). */
+.store-cta--center .ij-store-badges {
+  justify-content: center;
+}

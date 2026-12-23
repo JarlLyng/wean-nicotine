@@ -1,4 +1,4 @@
-// IAMJARL <ij-footer> v1.43.1: generated, do not edit
+// IAMJARL <ij-footer> v1.45.0: generated, do not edit
 // Sources: components/select-links.js, components/labels.js, components/ij-footer.js, apps.json
 
 const REGISTRY = {
@@ -131,6 +131,14 @@ const REGISTRY = {
       "url": "https://emotionwave.iamjarl.com",
       "category": "music",
       "status": "side-project",
+      "listed": true
+    },
+    {
+      "id": "its-chopped-yo",
+      "name": "It's chopped, yo!",
+      "url": "https://itschoppedyo.iamjarl.com",
+      "category": "music",
+      "status": "upcoming",
       "listed": true
     },
     {
