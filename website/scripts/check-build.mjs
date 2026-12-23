@@ -22,6 +22,9 @@
  *    the event is store-click with store, placement and locale; and the site
  *    loads nothing from a third-party host (jsDelivr, Apple's badge service,
  *    Google Fonts), since fonts and badges are self-hosted.
+ *  - Google Play links (#482) without the site's referrer or the same click
+ *    event, a store button without its Google Play line, and a page whose
+ *    JSON-LD doesn't offer the app in both stores.
  *  - a price written by hand in a page's text (#399). The registry's price
  *    belongs in the store button's facts line and the JSON-LD Offer only; a
  *    hand-written copy is how #381's wrong FAQ price shipped.
@@ -176,6 +179,44 @@ for (const file of files.sort()) {
       problems.push(`${file}: App Store link has unknown placement "${placement}"`);
     if (!attr('locale')) problems.push(`${file}: App Store link has no locale`);
   }
+}
+
+// The Google Play line stands under every store button but the nav's (#482),
+// with the site's referrer and the same event, so Play and Umami can both tell
+// where a visit came from. Each page's JSON-LD offers the app in both stores.
+const PLAY_ID = 'com.iamjarl.weannicotine';
+for (const file of files.sort()) {
+  const html = readFileSync(join(DIST, file), 'utf8');
+  const placed = { 'app-store': [], 'google-play': [] };
+  for (const m of html.matchAll(/<a\s[^>]*data-umami-event-store="([^"]*)"[^>]*>/g)) {
+    const placement = m[0].match(/data-umami-event-placement="([^"]*)"/)?.[1];
+    if (['hero', 'midpage', 'footer'].includes(placement)) placed[m[1]]?.push(placement);
+  }
+  if (placed['app-store'].join() !== placed['google-play'].join())
+    problems.push(
+      `${file}: store buttons at [${placed['app-store']}], but Google Play lines at [${placed['google-play']}]`,
+    );
+  for (const [tag] of html.matchAll(/<a\s[^>]*href="https:\/\/play\.google\.com[^"]*"[^>]*>/g)) {
+    const href = tag.match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+    const q = new URL(href).searchParams;
+    if (q.get('id') !== PLAY_ID || q.get('referrer') !== 'utm_source=site&utm_medium=web')
+      problems.push(`${file}: Google Play link without the app's ID or the site's referrer: ${href}`);
+    if (
+      !/data-umami-event="store-click"/.test(tag) ||
+      !/data-umami-event-store="google-play"/.test(tag) ||
+      !/data-umami-event-placement="[^"]+"/.test(tag) ||
+      !/data-umami-event-locale="[^"]+"/.test(tag)
+    )
+      problems.push(`${file}: Google Play link without the store-click event, placement or locale`);
+  }
+  const app = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]))
+    .find((d) => d['@type'] === 'MobileApplication');
+  if (!app) continue;
+  const hosts = [app.offers].flat().map((o) => new URL(o.url).host);
+  const currencies = new Set([app.offers].flat().map((o) => o.priceCurrency));
+  if (hosts.join() !== 'apps.apple.com,play.google.com' || currencies.size !== 1)
+    problems.push(`${file}: JSON-LD should offer the app in both stores, in one currency`);
 }
 
 // Nothing from a third-party host: fonts (#373) and store badges (#393) are

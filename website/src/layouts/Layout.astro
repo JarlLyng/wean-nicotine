@@ -14,7 +14,7 @@
 import '../styles/global.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import StoreButton from '../components/StoreButton.astro';
-import { COMPANY_NAME, SITE_NAME } from '../lib/site';
+import { COMPANY_NAME, GOOGLE_PLAY_LISTING, GOOGLE_PLAY_PRICES, SITE_NAME } from '../lib/site';
 import smartAppBanner from '../store/wean-nicotine.head.html?raw';
 import { getLangFromUrl, languageLinks, useTranslations, useTranslatedPath } from '../i18n/utils';
 import { languages } from '../i18n/ui';
@@ -110,6 +110,8 @@ const offers = import.meta.glob<Record<string, string>>('../store/*.offer.json',
 	eager: true,
 });
 const offer = offers[`../store/wean-nicotine.${lang}.offer.json`] ?? offers['../store/wean-nicotine.en.offer.json'];
+// Google Play is a separate purchase, so it is an Offer of its own (#482).
+const playOffer = { '@type': 'Offer', ...GOOGLE_PLAY_PRICES[lang], url: GOOGLE_PLAY_LISTING };
 
 const appData: Record<string, unknown> = {
 	'@context': 'https://schema.org',
@@ -119,7 +121,7 @@ const appData: Record<string, unknown> = {
 	applicationCategory: 'HealthApplication',
 	description: 'A calm, private app for reducing snus and nicotine pouches gradually with daily tracking, craving support tools, and weekly progress.',
 	url: new URL('/', Astro.site).toString(),
-	offers: offer,
+	offers: [offer, playOffer],
 	downloadUrl: offer.url,
 	installUrl: offer.url,
 };

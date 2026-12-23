@@ -25,6 +25,7 @@ export const ui = {
     'nav.privacy': 'Privacy',
     'nav.support': 'Support',
     'nav.blog': 'Blog',
+    'store.alsoOn': 'Also on',
     'footer.tagline': 'Calm, local-first progress tracking.',
   },
   da: {
@@ -36,6 +37,7 @@ export const ui = {
     'nav.privacy': 'Privatliv',
     'nav.support': 'Support',
     'nav.blog': 'Blog (engelsk)',
+    'store.alsoOn': 'Findes også på',
     'footer.tagline': 'Rolig, lokal fremgangssporing.',
   },
   sv: {
@@ -47,6 +49,7 @@ export const ui = {
     'nav.privacy': 'Integritet',
     'nav.support': 'Support',
     'nav.blog': 'Blogg (engelska)',
+    'store.alsoOn': 'Finns även på',
     'footer.tagline': 'Lugn, lokal spårning av framsteg.',
   },
   no: {
@@ -58,6 +61,7 @@ export const ui = {
     'nav.privacy': 'Personvern',
     'nav.support': 'Support',
     'nav.blog': 'Blogg (engelsk)',
+    'store.alsoOn': 'Finnes også på',
     'footer.tagline': 'Rolig, lokal fremdriftssporing.',
   },
 } as const;

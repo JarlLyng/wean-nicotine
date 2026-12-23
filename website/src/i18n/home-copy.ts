@@ -61,7 +61,13 @@ export interface HomeCopy {
     logs: { title: string; text: string };
     paid: { title: string; text: string };
     /** The App Store's own wording for Wean's label, in this language. */
-    label: { heading: string; type: string; explanation: string; categories: string[]; note: string };
+    label: {
+      heading: string;
+      type: string;
+      explanation: string;
+      categories: string[];
+      note: string;
+    };
   };
   maker: { note: string; signature: string };
   faq: { title: string; items: { question: string; answer: string }[] };
@@ -246,6 +252,11 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           answer: 'No. There is no sign-up and no login. You open the app and start.',
         },
         {
+          question: 'Is Wean on Android?',
+          answer:
+            'Yes. Wean is on Google Play for phones with Android 7.0 or later. It is a separate purchase, so buying it in the App Store does not cover Android, or the other way round.',
+        },
+        {
           question: 'What does it cost?',
           answer:
             'Wean is paid for once, with no subscription, no in-app purchases and no ads. The App Store and Google Play set the price for each country and show it in your currency. The App Store price is also under each App Store button on this page.',
@@ -421,6 +432,11 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           question: 'Er appen på dansk?',
           answer:
             'Nej. Appens skærme er på engelsk. Denne side og teksten i App Store og på Google Play er på dansk, men selve appen er ikke oversat endnu.',
+        },
+        {
+          question: 'Findes Wean til Android?',
+          answer:
+            'Ja. Wean ligger på Google Play til telefoner med Android 7.0 eller nyere. Det er et separat køb, så et køb i App Store gælder ikke på Android, og omvendt.',
         },
         {
           question: 'Hvad koster det?',
@@ -600,6 +616,11 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
             'Nej. Appens skärmar är på engelska. Den här sidan och texten i App Store och på Google Play är på svenska, men själva appen är inte översatt än.',
         },
         {
+          question: 'Finns Wean för Android?',
+          answer:
+            'Ja. Wean finns på Google Play för telefoner med Android 7.0 eller senare. Det är ett separat köp, så ett köp i App Store gäller inte på Android, och tvärtom.',
+        },
+        {
           question: 'Vad kostar det?',
           answer:
             'Wean betalas en gång, utan prenumeration, köp i appen eller reklam. App Store och Google Play sätter priset för varje land och visar det i din valuta. App Store-priset står också under varje App Store-knapp på den här sidan.',
@@ -775,6 +796,11 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
           question: 'Er appen på norsk?',
           answer:
             'Nei. Appens skjermer er på engelsk. Denne siden og teksten i App Store og på Google Play er på norsk, men selve appen er ikke oversatt ennå.',
+        },
+        {
+          question: 'Finnes Wean for Android?',
+          answer:
+            'Ja. Wean finnes på Google Play for telefoner med Android 7.0 eller nyere. Det er et separat kjøp, så et kjøp i App Store gjelder ikke på Android, og omvendt.',
         },
         {
           question: 'Hva koster det?',
