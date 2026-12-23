@@ -201,6 +201,15 @@ describe('anonymizeEvent (#444)', () => {
     expect(event.contexts?.device).toEqual({ model: 'Pixel 8', family: 'Pixel' });
   });
 
+  it("drops Android's boot time and keeps the rest of the device context (#488)", () => {
+    const event = anonymizeEvent({
+      contexts: {
+        device: { boot_time: '2026-12-22T14:40:03.123Z', model: 'Pixel 8', battery_level: 80 },
+      },
+    });
+    expect(event.contexts?.device).toEqual({ model: 'Pixel 8', battery_level: 80 });
+  });
+
   it("drops iOS's device/app hash and keeps the rest of the app context", () => {
     const event = anonymizeEvent({
       contexts: { app: { device_app_hash: 'a1b2c3', app_version: '1.7.2', app_build: '27' } },

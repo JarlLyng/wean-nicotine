@@ -66,7 +66,9 @@ What doesn't leave the phone:
   For events made natively (a native crash, an ANR), a Sentry Advanced Data Scrubbing rule removes
   the same two fields on arrival, before anything is stored.
 - **No boot time stored.** sentry-android adds `contexts.device.boot_time`, the exact time the phone
-  was last started. It does leave the phone; an Advanced Data Scrubbing rule removes it on arrival.
+  was last started. After 1.8.0, `anonymizeEvent` drops it from JavaScript events too (#488). In 1.8.0,
+  and for events made natively in any version, it leaves the phone, and an Advanced Data Scrubbing
+  rule removes it on arrival.
 - **No sessions** (`enableAutoSessionTracking: false`), since a session carries the installation ID.
 - **No IP address** in a report (`sendDefaultPii: false`). Sentry's "Prevent Storing of IP Addresses"
   decides what it stores from the request itself.
