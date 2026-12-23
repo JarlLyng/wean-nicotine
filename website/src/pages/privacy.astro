@@ -60,7 +60,7 @@ const lastUpdated = '2026-12-23';
 			<p>
 				If enabled in the build, Wean Nicotine uses <strong>Sentry</strong> for crash and error reporting to help us
 				improve app stability. Sentry receives exception messages, stack traces, and basic device/app context
-				(app version, device model, OS version) plus screen-transition timing for performance monitoring.
+				(app version, device model, OS version, and the phone's language, region and time zone) plus screen-transition timing for performance monitoring.
 				Your pouch logs, plan settings, baseline, price, currency, and triggers are <em>never</em> sent to Sentry.
 				This is enforced both by how we call Sentry and by an automatic scrubber that strips known sensitive
 				fields before transmission. We do not use Sentry for advertising.
@@ -94,11 +94,12 @@ const lastUpdated = '2026-12-23';
 			</p>
 			<ul>
 				<li><strong>No cookies.</strong> Umami does not store any cookie or local-storage entry on your device.</li>
-				<li><strong>No personal data.</strong> No IP addresses, fingerprints, or unique IDs are collected. Page-view counts, referrer hostnames and download-link clicks are recorded in aggregate.</li>
-				<li><strong>What a click records.</strong> Clicking a link to the App Store or Google Play sends the event name, which store the link points to, where on the page it sat (one of: header, hero, mid-page, footer, in-article) and the page's language. All four are fixed values chosen when the site is built, with one exception. If your browser says you are on Android, the download button in the menu goes to Google Play instead of the App Store, and the click says Google Play. Nothing else in those four values comes from you or your device.</li>
+				<li><strong>What a visit records.</strong> The page's address and title, where you came from, your browser, operating system, type of device, screen size and language, and your country, region and city. If the link you followed added something to the address, such as a campaign tag or an ad network's click ID, it is stored as part of the address.</li>
+				<li><strong>Your IP address isn't stored.</strong> It is used to work out the place and to calculate a visitor number, and then it is dropped. The number is made from this site, your IP address, your browser and a code that changes every day at midnight UTC. It shows us that several page views on the same day came from the same visitor. The next day you get a new number, and it is different on each of our sites.</li>
+				<li><strong>What a click records.</strong> Clicking a link to the App Store or Google Play is stored with the same details as a visit, plus the event name, which store the link points to, where on the page it sat (one of: header, hero, mid-page, footer, in-article) and the page's language. Those four are fixed values chosen when the site is built, with one exception. If your browser says you are on Android, the download button in the menu goes to Google Play instead of the App Store, and the click says Google Play. Nothing else in those four values comes from you or your device.</li>
 				<li><strong>No cross-site tracking.</strong> Umami cannot follow you to other sites and does not feed any ad network.</li>
-				<li><strong>No GDPR consent banner.</strong> Because nothing personal is collected and no cookie is set, no consent is required under GDPR / ePrivacy. We deliberately avoid the cookie wall.</li>
-				<li><strong>Self-hosted instance</strong> at <a href="https://umami-iamjarl.vercel.app/" rel="noopener noreferrer" target="_blank">umami-iamjarl.vercel.app</a>. No third party receives the data.</li>
+				<li><strong>No cookie banner.</strong> We don't show one, because Umami sets no cookie and stores nothing on your device.</li>
+				<li><strong>Our own copy of Umami</strong> at <a href="https://umami-iamjarl.vercel.app/" rel="noopener noreferrer" target="_blank">umami-iamjarl.vercel.app</a>. It runs on a server in the US at Vercel, a hosting company, which sees your IP address as any web host does. We don't sell the data or pass it on to ad networks.</li>
 			</ul>
 			<p>
 				Links to the App Store also carry a campaign tag (<code>ct=site</code>), and links to Google Play carry a similar one

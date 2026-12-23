@@ -2,6 +2,7 @@
 title: 'Why privacy matters in health apps'
 description: "A nicotine usage log is the kind of data you don't want leaving your phone. Here's the specific case for local-first health tools and what to look for before you install one."
 pubDate: 2026-06-05
+updatedDate: 2026-12-23
 tags: ['privacy', 'local-first', 'positioning']
 ---
 
@@ -128,7 +129,7 @@ To be useful, an example is worth more than a checklist. Here's what Wean does a
 - **Analytics SDK?** None beyond Sentry's anonymous counts of two features (a log entry saved, Edit plan opened), which never carry a value from your log. The app also keeps a local analytics table for its own UX improvements (which screens you visit, which tools you use), and that table never leaves your phone.
 - **Crash reporting?** Sentry is used to capture technical crashes. The Sentry integration is configured with an automatic PII scrubber that strips known user-data fields (baseline, price, currency, triggers, pouch counts) before any event leaves the device. Crash data also doesn't get sent in development builds. The full scrubber rules live in [the Sentry integration code](https://github.com/JarlLyng/wean-nicotine/blob/main/lib/sentry.ts).
 - **Subscription?** None. One-time purchase in the App Store or on Google Play.
-- **Marketing site analytics?** The marketing website uses Umami, a cookieless, privacy-friendly analytics tool that doesn't track users across sites or collect personal data. It's self-hosted on EU infrastructure. Full details are on the [privacy page](/privacy/).
+- **Marketing site analytics?** The marketing website uses our own copy of Umami, a privacy-friendly analytics tool that sets no cookies and doesn't track users across sites. It doesn't store your IP address, and a visitor gets a new number every day. The [privacy page](/privacy/) lists everything it records.
 - **Source code?** Open at [github.com/JarlLyng/wean-nicotine](https://github.com/JarlLyng/wean-nicotine). MIT licensed. You can verify any of the claims above by reading the code.
 
 That's not the whole landscape (there are other local-first apps worth checking), but it's an existence proof that you can ship a health tool without the cloud as a load-bearing component.

@@ -45,7 +45,8 @@ Only Sentry receives anything, and only from builds with a DSN:
 
 - errors and crashes, with stack traces and breadcrumbs (route names; touch and console text is
   scrubbed by `scrubBreadcrumb`);
-- device and app context: model, OS version, app version and build, free memory and storage;
+- device and app context: model, OS version, app version and build, free memory and storage, and the
+  phone's language, region and time zone (Sentry's SDKs add those three by themselves);
 - performance traces for 20% of screen loads and app starts;
 - **two anonymous feature counts** (`countFeatureUse`): `log_entry_saved`, for any log entry, and
   `edit_plan_opened`. Each carries the app version, environment and SDK, and the time it happened.
