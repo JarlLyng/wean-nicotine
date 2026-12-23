@@ -59,12 +59,14 @@ const lastUpdated = '2026-12-23';
 			<h2>Tredjepartstjänster</h2>
 			<p>
 				Om det är aktiverat i builden använder Wean Nicotine <strong>Sentry</strong> för krasch- och felrapportering
-				för att hjälpa oss förbättra appens stabilitet. Sentry tar emot felhändelser och grundläggande enhetsdata som
-				behövs för diagnostik (t.ex. appversion, enhetsmodell, operativsystemets version, telefonens språk, region och tidszon och kraschkod) plus tidsmätning av skärmövergångar för prestandauppföljning. Dina prillaloggar,
+				för att hjälpa oss förbättra appens stabilitet. Dina prillaloggar,
 				planinställningar, baslinje, pris, valuta och triggers skickas <em>aldrig</em> till Sentry. Det säkerställs både av hur vi anropar Sentry och av en automatisk scrubber som tar bort kända känsliga fält före sändning. Vi använder inte Sentry för reklam.
 			</p>
 			<p>
-				Inget i en rapport skiljer en telefon från en annan. Varje rapport har samma användare, “anonymous”, på alla telefoner. Sentrys programvara skulle lägga till ett slumpmässigt ID för varje installation, och på iPhone en hash som görs av det ID som iOS ger varje apputvecklare för din telefon. Båda tas bort innan en rapport sparas, av appen eller, vid en krasch i telefonens egen kod, av Sentry när rapporten kommer fram. Appen registrerar inte sessioner.
+				En rapport berättar vad som gick fel och var i koden, vilka skärmar du hade öppnat och när du tryckte, men inte vad det stod på knappen. Sentrys programvara lägger också till uppgifter om telefonen i det ögonblicket. Det kan vara appversionen och när appen startades, modell och operativsystemets version, skärmstorlek och om telefonen hålls stående eller liggande, processor och minne, batterinivå och om telefonen laddas, typen av nätverk (till exempel wifi) och telefonens språk, region och tidszon. På iPhone kan det också vara hur varm telefonen är och om lågenergiläget är på. På Android kan det också vara lagringsutrymme, batteriets temperatur och vilka behörigheter appen har. Appen skickar också hur lång tid det tog att starta och att byta skärm, med samma slags uppgifter.
+			</p>
+			<p>
+				Inget ID i en rapport pekar på dig eller din telefon. Varje rapport har samma användare, “anonymous”, på alla telefoner, och de andra ID:na är slumpmässiga och görs för en rapport eller en start av appen. Sentrys programvara skulle lägga till ett slumpmässigt ID för varje installation, och på iPhone en hash som görs av det ID som iOS ger varje apputvecklare för din telefon. Båda tas bort innan en rapport sparas, av appen eller, vid en krasch i telefonens egen kod, av Sentry när rapporten kommer fram. På Android lägger den också till tidpunkten då telefonen senast startades, och den tar Sentry bort när rapporten kommer fram. Appen registrerar inte sessioner.
 			</p>
 			<p>
 				Appen skickar också några få anonyma räkningar av vilka funktioner som används, så att vi kan se vad som hjälper. En räkning säger bara att något loggades, inte vad, eller att planen öppnades för att ändras. Den har med appversionen och tidpunkten, och ingen användare alls. Den har aldrig med en siffra, en trigger eller något annat från din logg. Se <a href="https://sentry.io/privacy/" rel="noopener noreferrer" target="_blank">Sentrys integritetspolicy</a>.
