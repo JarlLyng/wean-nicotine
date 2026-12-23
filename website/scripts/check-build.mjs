@@ -197,7 +197,7 @@ for (const file of files.sort()) {
       `${file}: store buttons at [${placed['app-store']}], but Google Play lines at [${placed['google-play']}]`,
     );
   for (const [tag] of html.matchAll(/<a\s[^>]*href="https:\/\/play\.google\.com[^"]*"[^>]*>/g)) {
-    const href = tag.match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+    const href = tag.match(/href="([^"]*)"/)[1].replace(/&(?:amp|#38);/g, '&');
     const q = new URL(href).searchParams;
     if (q.get('id') !== PLAY_ID || q.get('referrer') !== 'utm_source=site&utm_medium=web')
       problems.push(`${file}: Google Play link without the app's ID or the site's referrer: ${href}`);
