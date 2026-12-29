@@ -74,6 +74,9 @@ CLAUDE.local.md
 .mcp.json
 .github/copilot-instructions.md
 
+# Text on its way to the private hub waits here until it's fetched (#490).
+to-hub/
+
 # Secrets — never commit. App Store Connect API keys and env files.
 *.p8
 .env
