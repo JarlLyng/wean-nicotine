@@ -78,9 +78,9 @@ What doesn't leave the phone:
 - **No install path ID.** On iOS, native stack frames name the app's install folder,
   `/var/containers/Bundle/Application/<UUID>/`, and the UUID is new for each install. A second rule
   replaces UUIDs in `$frame.package` and `debug_meta.images.*.code_file` with `[Filtered]`.
-  `debug_id` is left alone, so symbolication works as before. Android's install path
-  (`/data/app/~~…==/`) holds no UUID and isn't covered; it gets a look at the first real Android
-  crash.
+  `debug_id` is left alone, so symbolication works as before. Android's install path has random parts
+  instead (`/data/app/~~<random>==/<package>-<random>==/`). A third rule (2026-11-25) replaces them
+  with `[Filtered]`, confirmed on real Android crashes on 2026-12-22.
 - Nothing the person enters (`PII_KEYS` and `scrubExtra`), and no screenshots, replays or view
   hierarchy.
 

@@ -59,6 +59,13 @@ from the design system's registry: fragments in `website/src/store/`, rendered b
 design system's kit, Wean's identity and the waterline for the tidal-flats photo, all served from
 the site itself. Never hand-write a price or a store link next to a call to action.
 
+After a new design-system release, read what changed in `public/iamjarl-design/components/ij-nav.js`. The
+menu's button reads the browser's user agent to pick a store, and the privacy page says so in four
+languages, so a new thing it reads has to go on that page too. Test the button with an Android user agent.
+
+The site's statistics (Umami) also count visits from `localhost`. Run
+`localStorage.setItem('umami.disabled', '1')` in the browser before testing, or block the script's host.
+
 The live price and version for a storefront:
 `curl -s 'https://itunes.apple.com/lookup?id=6758867485&country=us'` (swap the country). Google Play's
 price is on the listing, `https://play.google.com/store/apps/details?id=com.iamjarl.weannicotine&gl=US`
