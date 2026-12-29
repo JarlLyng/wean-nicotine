@@ -73,6 +73,73 @@ All catch blocks in the app report to Sentry in production:
 
 ---
 
+## Read what a report really holds
+
+The privacy page and the store labels say exactly what Sentry gets, so read a real report instead of
+the SDK's docs. Do it again when an update changes the native SDKs (sentry-cocoa, sentry-android) or how
+taps are recorded, and compare it with the list in
+[`PRIVACY_APP_STORE.md`](./PRIVACY_APP_STORE.md#what-leaves-the-phone). A native crash matters most: it
+never passes through `beforeSend`, so only the rules in Sentry clean it.
+
+**What to look for:** no user besides `anonymous`, no IP address, no `user.geo`, no `device.id`, no
+`device_app_hash`, no `boot_time`, `[Filtered]` in the install paths, and `[scrubbed]` on every tap on the
+app's own controls. Some values look like IDs but aren't: `contexts.app.app_id` is the build's own UUID,
+the same on every phone; `expo_constants.session_id` and the trace IDs are new for each launch or report.
+
+### The test build
+
+- Work in a scratch worktree with its own `npm ci`, and with only the DSN in its `.env`. Commit nothing.
+- Set `SENTRY_TEST_EVENT=1` for prebuild and build: the app then sends one event and one count at launch
+  (`onReady` in `lib/sentry.ts`). Set `SENTRY_DISABLE_AUTO_UPLOAD=true`, so nothing is uploaded.
+- Local builds report as `internal`, simulators and emulators as `simulator`. Mark the test issues as
+  resolved afterwards.
+- 80% of the performance traces are dropped. Set `tracesSampleRate` to 1 in the scratch copy to see them.
+
+### Android
+
+- Use an emulator of your own, and always name it (`adb -s emulator-<port>`): a real phone can be plugged
+  in too. Build with
+  `./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=4` and Java 17.
+- **Before it reaches Sentry:** use a made-up DSN, `http://<32 hex characters>@10.0.2.2:8969/1`, set
+  `android:usesCleartextTraffic="true"` in the generated manifest, and save what a small server on
+  `127.0.0.1:8969` receives. Envelopes are gzipped and can be chunked. This shows what leaves the phone,
+  where Sentry's own page shows what is left after its rules.
+- **A Java crash:** `adb shell am crash com.iamjarl.weannicotine`. Wait until the process is gone before
+  starting the app again, or the start hangs. `Sentry.nativeCrash()` also only throws a Java exception on
+  Android.
+- **A real native crash:** after `adb root`, send `SIGSEGV` to the `hades` thread (Hermes) with a small NDK
+  program that calls `tgkill`. `kill -11` hits the main thread, whose stack has only system libraries. Read
+  `.sentry-native/*.run/*.envelope` in the app's data before the next launch, which sends it.
+
+### iPhone
+
+- On a phone that has Wean from the App Store, give the test build another bundle ID and name, or it
+  replaces the app and its log. Set `EXPO_CONFIGURATION=Debug` for prebuild, so the push entitlement is
+  the development one (`plugins/withProductionPushEntitlements.js`). Then
+  `npx expo run:ios --device <name> --configuration Release --no-bundler`. The phone must be unlocked.
+- **The crash:** `Sentry.nativeCrash()` is a real one on iOS. Let the scratch copy look for a file in
+  `Documents` once a second and crash when it appears. `xcrun devicectl device copy to` with
+  `--domain-type appDataContainer` puts it there, so nobody has to tap. Copy `Library/Caches` out before
+  the next launch, which sends the report.
+- The test build's own frames have no symbols, because its dSYM isn't uploaded. That isn't the rules' doing.
+- A simulator covers taps, app hangs and JavaScript events, but has no battery and other paths.
+- On a busy Mac the first build can fail on a timeout in Expo's `@ExpoModule` scan. Build again.
+- Uninstall the test app afterwards.
+
+### Last results
+
+| Date       | SDK                               | Where                    | Result                                                                                                                                            |
+| ---------- | --------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-18 | 8.33.0 (iOS 1.8.0)                | iPhone                   | Passed once Sentry got rules for `user.geo` and the install path's UUID                                                                           |
+| 2026-12-22 | 8.34.0 (Android 1.8.0) and 8.39.0 | Android emulator         | Passed, real native crashes included                                                                                                              |
+| 2026-12-23 | 8.39.0                            | iPhone and iOS Simulator | Passed                                                                                                                                            |
+| 2026-12-23 | 8.39.0, sent to a local server    | Android emulator         | `boot_time` is in every JavaScript report before #489 and in none after it. Native crashes still send it and `device.id`, and Sentry removes both |
+
+Not read on 2026-12-22 and 2026-12-23: the images' `code_file` in the stored events, which only shows in
+the event's JSON in the browser.
+
+---
+
 ## Krav
 
 - **EXPO_PUBLIC_SENTRY_DSN** skal være sat ved build (EAS Secret eller `.env` ved lokalt build).
